@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Security Policy Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Демонстрация Content Security Policy</h1>
+
+    <div class="demo">
+      <h2>Выберите страницу для тестирования</h2>
+      <div class="navigation">
+        <a href="/csp.html" class="nav-button">Страница с включенной CSP</a>
+        <a href="/no_csp.html" class="nav-button">Страница с выключенной CSP</a>
+      </div>
+    </div>
+
+    <div class="demo">
+      <h2>Что такое Content Security Policy?</h2>
+      <p>
+        Content Security Policy (CSP) - это механизм безопасности, который
+        помогает обнаруживать и смягчать определенные типы атак, включая
+        межсайтовый скриптинг (XSS) и инъекции данных.
+      </p>
+    </div>
+
+    <div class="demo">
+      <h3>Сравнение страниц</h3>
+      <div class="comparison">
+        <div class="page-info">
+          <h4>Страница с CSP</h4>
+          <ul>
+            <li>
+              Использует политику безопасности:
+              <code
+                >default-src 'self'; script-src 'self'; style-src 'self';</code
+              >
+            </li>
+            <li>Блокирует встроенные скрипты</li>
+            <li>Блокирует внешние ресурсы</li>
+            <li>Блокирует функцию eval()</li>
+            <li>Защищает от XSS атак</li>
+          </ul>
+        </div>
+        <div class="page-info">
+          <h4>Страница без CSP</h4>
+          <ul>
+            <li>Не имеет ограничений CSP</li>
+            <li>Разрешает встроенные скрипты</li>
+            <li>Разрешает внешние ресурсы</li>
+            <li>Разрешает функцию eval()</li>
+            <li>Уязвима для XSS атак</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo">
+      <h3>Примеры CSP политик</h3>
+      <div class="csp-examples">
+        <pre><code>// Блокирует всё кроме своего домена
+Content-Security-Policy: default-src 'self'
+
+// Разрешает скрипты только из своих источников
+Content-Security-Policy: script-src 'self'
+
+// Запрещает встроенные скрипты и eval
+Content-Security-Policy: 
+  script-src 'self';
+  unsafe-inline 'none';
+  unsafe-eval 'none'</code></pre>
+      </div>
+    </div>
+  </body>
+</html>

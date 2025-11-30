@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Security Policy Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Демонстрация <strong>включенной</strong> Content Security Policy</h1>
+
+    <nav class="navigation">
+      <a href="/index.html" class="nav-button">На главную</a>
+      <a href="/csp.html" class="nav-button">Страница с CSP</a>
+    </nav>
+
+    <div class="demo">
+      <h2>Тестирование CSP политик</h2>
+
+      <div class="csp-test">
+        <button id="test-inline-script">Тест: Встроенный скрипт</button>
+        <button id="test-external-script">Тест: Внешний скрипт</button>
+        <button id="test-eval">Тест: Функция eval()</button>
+        <button id="test-inline-event">Тест: Inline события</button>
+      </div>
+
+      <div id="csp-result" class="csp-result"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
